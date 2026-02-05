@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawlio Pets | Premium Pet Services in Muscat, Oman</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/000000/dog-footprint.png">
+    <meta name="description" content="Pawlio Pets - Your trusted pet services platform in Muscat. Book grooming, buy pet products, access veterinary services, and connect with pet lovers in Oman.">
+    <meta name="keywords" content="pet services Muscat, pet grooming Oman, pet products Muscat, veterinary Muscat, pet accessories Oman, dog care, cat care">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+    <style>
+        :root {
+            --primary: #FF6B8B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #2A2D43;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #06D6A0;
+            --warning: #FF9E6D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(42, 45, 67, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 32px;
+        }
+        
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a.active {
+            color: var(--primary);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-signup {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-signup:hover {
+            background-color: #ff5577;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .cart-icon:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.08), rgba(78, 205, 196, 0.08));
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 139, 0.1) 0%, rgba(255, 107, 139, 0) 70%);
+            border-radius: 50%;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, rgba(78, 205, 196, 0) 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: var(--accent);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 35px;
+            max-width: 550px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff8ba7);
+            color: white;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 107, 139, 0.4);
+        }
+        
+        .hero-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border: 8px solid white;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+        
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 40px 0;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            background-color: var(--light);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .stat-text {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border: 5px solid white;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .about-text h2 span {
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .mission-card, .vision-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .mission-card h3, .vision-card h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Collections Page Styles */
+        .collections-page {
+            display: none;
+            padding: 100px 0 80px;
+            background-color: var(--light);
+            min-height: 100vh;
+        }
+        
+        .collections-hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.1), rgba(78, 205, 196, 0.1));
+            border-radius: 20px;
+        }
+        
+        .collections-hero h1 {
+            font-size: 56px;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .collections-hero p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .slogan {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            font-style: italic;
+        }
+        
+        .collection-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .collection-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .collection-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .collection-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+        
+        .collection-card:hover .collection-img img {
+            transform: scale(1.1);
+        }
+        
+        .collection-content {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .collection-content h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .collection-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .btn-collection {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+        
+        /* Shop Section */
+        .shop {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .shop-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-badge.sale {
+            background-color: var(--warning);
+        }
+        
+        .product-badge.new {
+            background-color: var(--success);
+        }
+        
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 18px;
+        }
+        
+        .product-rating {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        .original-price {
+            color: var(--gray);
+            text-decoration: line-through;
+            font-size: 16px;
+        }
+        
+        .btn-add-to-cart {
+            background-color: var(--dark);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-add-to-cart:hover {
+            background-color: #3a3e5c;
+        }
+        
+        /* Shopping Cart Modal */
+        .shopping-cart {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 1002;
+            overflow-y: auto;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .cart-header h3 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+        
+        .close-cart {
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-cart:hover {
+            color: var(--primary);
+        }
+        
+        .cart-items {
+            padding: 25px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .remove-item {
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .remove-item:hover {
+            color: var(--primary);
+        }
+        
+        .cart-footer {
+            padding: 25px;
+            border-top: 2px solid #eee;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: white;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .cart-total span:last-child {
+            color: var(--primary);
+        }
+        
+        .btn-checkout {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.4s;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+        
+        .service-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.2));
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 22px;
+        }
+        
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 24px;
+        }
+        
+        .btn-service {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary), #ff8ba7);
+            color: white;
+            padding: 70px 0;
+            text-align: center;
+            margin: 80px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+        
+        .promo-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+        
+        .promo-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .promo-banner h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .promo-banner p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .promo-code {
+            background-color: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 28px;
+            display: inline-block;
+            margin: 20px 0;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-promo {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .footer-column p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-column ul li a i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 15px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            animation: modalAppear 0.4s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .modal h2 {
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-family: 'Nunito', sans-serif;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Active Page Indicator */
+        .page-indicator {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light);
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                max-width: 100%;
+            }
+            
+            .hero-image {
+                width: 80%;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 0;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .collections-hero h1 {
+                font-size: 42px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .category-grid,
+            .service-grid,
+            .product-grid,
+            .footer-content,
+            .collection-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .cart-icon {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 32px;
+            }
+            
+            .promo-code {
+                font-size: 24px;
+                padding: 12px 30px;
+            }
+            
+            .shopping-cart {
+                max-width: 100%;
+            }
+            
+            .shop-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 30px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .promo-banner h2 {
+                font-size: 28px;
+            }
+            
+            .promo-code {
+                font-size: 20px;
+                padding: 10px 25px;
+            }
+            
+            .collections-hero h1 {
+                font-size: 32px;
+            }
+            
+            .slogan {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Indicator -->
+    <div class="page-indicator" id="pageIndicator">Home Page</div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Pawlio Pets</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active" id="homeLink">HOME</a></li>
+                    <li><a href="#services" id="servicesLink">Services</a></li>
+                    <li><a href="#collections" id="collectionsLink">Collections</a></li>
+                    <li><a href="#shop" id="shopLink">Marketplace</a></li>
+                    <li><a href="#about" id="aboutLink">About Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-right">
+                <div class="auth-buttons">
+                    <button class="btn btn-login" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-signup" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+                
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Home Page -->
+    <div id="homePage">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="location-badge">
+                            <i class="fas fa-map-marker-alt"></i> Serving Muscat, Oman
+                        </div>
+                        <h1>Welcome to <span class="highlight">Pawlio Pets</span></h1>
+                        <p>Your trusted platform for premium pet services, products, and community in Muscat. From grooming and vaccination to pet accessories and training, we've got everything your furry friends need.</p>
+                        <button class="btn btn-primary" id="bookServiceBtn">
+                            <i class="fas fa-calendar-check"></i> Book a Service Now
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Happy pets at Pawlio Pets">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-text">Happy Pets Served</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-text">Professional Services</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-text">Pet Categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.9★</div>
+                        <div class="stat-text">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Who We Are</h2>
+                    <p>Learn about our mission and values at Pawlio Pets</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Our Team at Pawlio Pets">
+                    </div>
+                    <div class="about-text">
+                        <h2>Our Story at <span>Pawlio Pets</span></h2>
+                        <p>Founded in Muscat, Oman, Pawlio Pets began with a simple mission: to create a comprehensive platform where pet owners could find everything they need for their beloved companions in one place.</p>
+                        <p>We understand that pets are family, and they deserve the best care possible. That's why we've partnered with the finest veterinarians, groomers, trainers, and pet product suppliers in Muscat to bring you quality services and products you can trust.</p>
+                        <p>Our team consists of passionate pet lovers, experienced veterinarians, and dedicated customer service professionals who are committed to making pet care accessible, convenient, and enjoyable for everyone in the Muscat community.</p>
+                        
+                        <div class="mission-vision">
+                            <div class="mission-card">
+                                <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                                <p>To provide comprehensive, high-quality pet care services and products that enhance the well-being of pets and simplify pet ownership for families in Muscat and across Oman.</p>
+                            </div>
+                            <div class="vision-card">
+                                <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                                <p>To become Oman's leading pet care ecosystem, recognized for excellence in service, innovation in pet care solutions, and commitment to animal welfare and community education.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Premium Services</h2>
+                    <p>Professional pet care services to keep your pets healthy and happy</p>
+                </div>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <span class="service-badge">Most Popular</span>
+                            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Pet Grooming">
+                        </div>
+                        <div class="service-content">
+                            <h3>Professional Grooming</h3>
+                            <p>Bathing, haircuts, nail trimming, ear cleaning, and dental care by certified groomers.</p>
+                            <div class="service-price">
+                                <div class="price">45 OMR</div>
+                                <button class="btn btn-service book-service" data-service="Grooming">
+                                    <i class="fas fa-calendar-alt"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-image">
+                            <span class="service-badge">Health & Safety</span>
+                            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=962&q=80" alt="Pet Vaccination">
+                        </div>
+                        <div class="service-content">
+                            <h3>Vaccination & Checkups</h3>
+                            <p>Complete vaccination programs and regular health checkups with licensed veterinarians.</p>
+                            <div class="service-price">
+                                <div class="price">30 OMR</div>
+                                <button class="btn btn-service book-service" data-service="Vaccination">
+                                    <i class="fas fa-calendar-alt"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-image">
+                            <span class="service-badge">Certification</span>
+                            <img src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" alt="Pet Certification">
+                        </div>
+                        <div class="service-content">
+                            <h3>Pet Training</h3>
+                            <p>Professional obedience training, behavior modification, and socialization classes.</p>
+                            <div class="service-price">
+                                <div class="price">65 OMR</div>
+                                <button class="btn btn-service book-service" data-service="Training">
+                                    <i class="fas fa-calendar-alt"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section class="shop" id="shop">
+            <div class="container">
+                <div class="shop-header">
+                    <div class="section-title" style="text-align: left; margin-bottom: 0;">
+                        <h2>Pet Marketplace</h2>
+                        <p>Shop premium products for your pets</p>
+                    </div>
+                    <div class="shop-filters">
+                        <button class="filter-btn active" data-filter="all">All Products</button>
+                        <button class="filter-btn" data-filter="dogs">For Dogs</button>
+                        <button class="filter-btn" data-filter="cats">For Cats</button>
+                        <button class="filter-btn" data-filter="accessories">Accessories</button>
+                        <button class="filter-btn" data-filter="food">Food & Treats</button>
+                    </div>
+                </div>
+                
+                <div class="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-category="dogs accessories">
+                        <div class="product-badge new">NEW</div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Premium Dog Leash">
+                        </div>
+                        <div class="product-content">
+                            <h3>Premium Leather Dog Leash</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                4.5 (128)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">18.5 OMR</div>
+                                <div class="original-price">22 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Premium Dog Leash" data-price="18.5" data-img="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card" data-category="cats food">
+                        <div class="product-badge sale">SALE</div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1335&q=80" alt="Cat Food">
+                        </div>
+                        <div class="product-content">
+                            <h3>Premium Cat Food - Salmon</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                5.0 (89)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">12.9 OMR</div>
+                                <div class="original-price">15.5 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Premium Cat Food" data-price="12.9" data-img="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1335&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card" data-category="dogs accessories">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Dog Bed">
+                        </div>
+                        <div class="product-content">
+                            <h3>Orthopedic Memory Foam Dog Bed</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                5.0 (67)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">45 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Orthopedic Dog Bed" data-price="45" data-img="https://images.unsplash.com/photo-1591946614720-90a587da4a36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-badge new">NEW</div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1579168765467-3b235f938439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1188&q=80" alt="Pet Carrier">
+                        </div>
+                        <div class="product-content">
+                            <h3>Travel Pet Carrier - Ventilated</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                4.5 (42)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">32 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Travel Pet Carrier" data-price="32" data-img="https://images.unsplash.com/photo-1579168765467-3b235f938439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1188&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo-banner">
+            <div class="container">
+                <div class="promo-content">
+                    <h2>Limited Time Offer!</h2>
+                    <p>Get 25% off on your first service booking and 15% off on all pet accessories. Use the promo code below:</p>
+                    <div class="promo-code">PAWLIO25</div>
+                    <button class="btn btn-promo" id="usePromoBtn">
+                        <i class="fas fa-tag"></i> Use Promo Code
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Collections Page -->
+    <div class="collections-page" id="collectionsPage">
+        <div class="container">
+            <div class="collections-hero">
+                <h1>Explore Our Collections</h1>
+                <p>Discover our carefully curated collections of pet products and services, designed to meet every need of your furry family members.</p>
+                <div class="slogan">Curated for Your Pet's Happiness</div>
+            </div>
+            
+            <div class="collection-categories">
+                <div class="collection-card">
+                    <div class="collection-img">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=962&q=80" alt="Dog Collection">
+                    </div>
+                    <div class="collection-content">
+                        <h3>Dogs Collection</h3>
+                        <p>Premium food, toys, grooming supplies, training equipment, and healthcare products specially selected for your canine companions.</p>
+                        <button class="btn btn-collection" onclick="filterProducts('dogs')">
+                            <i class="fas fa-dog"></i> Explore Dogs Collection
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-img">
+                        <img src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" alt="Cat Collection">
+                    </div>
+                    <div class="collection-content">
+                        <h3>Cats Collection</h3>
+                        <p>Everything your feline friend needs - from nutritious food and treats to scratching posts, litter solutions, and cozy beds.</p>
+                        <button class="btn btn-collection" onclick="filterProducts('cats')">
+                            <i class="fas fa-cat"></i> Explore Cats Collection
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-img">
+                        <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aquatic Collection">
+                    </div>
+                    <div class="collection-content">
+                        <h3>Aquatic & Small Pets</h3>
+                        <p>Complete solutions for fish, birds, rabbits, and other small pets including habitats, food, and care accessories.</p>
+                        <button class="btn btn-collection" onclick="filterProducts('others')">
+                            <i class="fas fa-fish"></i> Explore Aquatic Collection
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shop">
+                <div class="section-title">
+                    <h2>Featured Products</h2>
+                    <p>Best sellers from our collections</p>
+                </div>
+                
+                <div class="product-grid">
+                    <!-- Collection Product 1 -->
+                    <div class="product-card" data-category="dogs">
+                        <div class="product-badge new">BEST SELLER</div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1035&q=80" alt="Dog Toys">
+                        </div>
+                        <div class="product-content">
+                            <h3>Interactive Dog Toy Set</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                5.0 (156)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">24.5 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Dog Toy Set" data-price="24.5" data-img="https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1035&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Collection Product 2 -->
+                    <div class="product-card" data-category="cats">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Cat Tree">
+                        </div>
+                        <div class="product-content">
+                            <h3>Deluxe Cat Tree & Scratching Post</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                4.5 (89)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">68 OMR</div>
+                                <div class="original-price">75 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Cat Tree" data-price="68" data-img="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Collection Product 3 -->
+                    <div class="product-card" data-category="others">
+                        <div class="product-badge sale">SALE</div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1522065893269-6fd20f6d7438?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aquarium">
+                        </div>
+                        <div class="product-content">
+                            <h3>Modern Glass Aquarium Set</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                5.0 (34)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">120 OMR</div>
+                                <div class="original-price">150 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Aquarium Set" data-price="120" data-img="https://images.unsplash.com/photo-1522065893269-6fd20f6d7438?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Collection Product 4 -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Pet Health">
+                        </div>
+                        <div class="product-content">
+                            <h3>Pet First Aid & Health Kit</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                4.5 (67)
+                            </div>
+                            <div class="price-container">
+                                <div class="current-price">28 OMR</div>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-product="Pet First Aid Kit" data-price="28" data-img="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Pawlio Pets</h3>
+                    <p>Your trusted partner in pet care in Muscat, Oman. We provide everything you need for your beloved pets - from services to products.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" class="footer-nav" data-page="home">Home</a></li>
+                        <li><a href="#services" class="footer-nav" data-page="services">Services</a></li>
+                        <li><a href="#collections" class="footer-nav" data-page="collections">Collections</a></li>
+                        <li><a href="#shop" class="footer-nav" data-page="shop">Marketplace</a></li>
+                        <li><a href="#about" class="footer-nav" data-page="about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-cut"></i> Grooming</a></li>
+                        <li><a href="#"><i class="fas fa-syringe"></i> Vaccination</a></li>
+                        <li><a href="#"><i class="fas fa-certificate"></i> Certification</a></li>
+                        <li><a href="#"><i class="fas fa-heartbeat"></i> Pet Care</a></li>
+                        <li><a href="#"><i class="fas fa-undo"></i> Refunds & Policies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Al Khuwair, Muscat, Oman</li>
+                        <li><i class="fas fa-phone"></i> +968 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@pawliopets.com</li>
+                        <li><i class="fas fa-clock"></i> Sat-Thu: 9AM-7PM, Fri: 2PM-9PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Pawlio Pets. All rights reserved. | <a href="#" style="color: #bdc3c7;">Privacy Policy</a> | <a href="#" style="color: #bdc3c7;">Shipping & Refund Policies</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart -->
+    <div class="shopping-cart" id="shoppingCart">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <div class="close-cart" id="closeCart">&times;</div>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <div class="cart-empty" id="cartEmpty">
+                <p style="text-align: center; color: var(--gray); padding: 40px 0;">Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0 OMR</span>
+            </div>
+            <button class="btn btn-checkout" id="checkoutBtn">
+                <i class="fas fa-shopping-bag"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLogin">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">Don't have an account? <a href="#" id="switchToSignup" style="color: var(--primary);">Sign up here</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSignup">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="petType">Pet Type (Optional)</label>
+                    <select id="petType">
+                        <option value="">Select Pet Type</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="fish">Fish</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">Already have an account? <a href="#" id="switchToLogin" style="color: var(--primary);">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Book Service Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeBook">&times;</span>
+            <h2>Book a Service</h2>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="bookService">Select Service</label>
+                    <select id="bookService" required>
+                        <option value="">Choose a service</option>
+                        <option value="grooming">Grooming</option>
+                        <option value="vaccination">Vaccination</option>
+                        <option value="certification">Product Certification</option>
+                        <option value="training">Pet Training</option>
+                        <option value="boarding">Pet Boarding</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookDate">Preferred Date</label>
+                    <input type="date" id="bookDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookTime">Preferred Time</label>
+                    <select id="bookTime" required>
+                        <option value="">Select time</option>
+                        <option value="9">9:00 AM</option>
+                        <option value="10">10:00 AM</option>
+                        <option value="11">11:00 AM</option>
+                        <option value="13">1:00 PM</option>
+                        <option value="14">2:00 PM</option>
+                        <option value="15">3:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookPet">Pet Type</label>
+                    <select id="bookPet" required>
+                        <option value="">Select pet type</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="fish">Fish/Aquatic</option>
+                        <option value="bird">Bird</option>
+                        <option value="small">Small Animal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookNotes">Additional Notes</label>
+                    <textarea id="bookNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Shopping Cart Data
+        let cart = [];
+        let cartTotal = 0;
+        
+        // Page Elements
+        const homePage = document.getElementById('homePage');
+        const collectionsPage = document.getElementById('collectionsPage');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const shoppingCart = document.getElementById('shoppingCart');
+        const cartIcon = document.getElementById('cartIcon');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartEmpty = document.getElementById('cartEmpty');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        
+        // Navigation Links
+        const homeLink = document.getElementById('homeLink');
+        const servicesLink = document.getElementById('servicesLink');
+        const collectionsLink = document.getElementById('collectionsLink');
+        const shopLink = document.getElementById('shopLink');
+        const aboutLink = document.getElementById('aboutLink');
+        const footerNavs = document.querySelectorAll('.footer-nav');
+        
+        // Modal Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const bookServiceBtn = document.getElementById('bookServiceBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const bookModal = document.getElementById('bookModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeSignup = document.getElementById('closeSignup');
+        const closeBook = document.getElementById('closeBook');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const bookServiceButtons = document.querySelectorAll('.book-service');
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const usePromoBtn = document.getElementById('usePromoBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        
+        // Initialize cart from localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('pawlioPetsCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartDisplay();
+            }
+        }
+        
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('pawlioPetsCart', JSON.stringify(cart));
+        }
+        
+        // Update cart display
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.appendChild(cartEmpty);
+                cartEmpty.style.display = 'block';
+                cartTotal = 0;
+            } else {
+                cartEmpty.style.display = 'none';
+                cartTotal = 0;
+                
+                cart.forEach((item, index) => {
+                    cartTotal += item.price * item.quantity;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <div class="cart-item-price">${item.price} OMR</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease-btn" data-index="${index}">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn increase-btn" data-index="${index}">+</button>
+                                <span class="remove-item" data-index="${index}">Remove</span>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItemElement);
+                });
+                
+                // Add event listeners for quantity buttons
+                document.querySelectorAll('.decrease-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        decreaseQuantity(index);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        increaseQuantity(index);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        removeFromCart(index);
+                    });
+                });
+            }
+            
+            cartTotalElement.textContent = `${cartTotal.toFixed(2)} OMR`;
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            saveCart();
+        }
+        
+        // Add to cart function
+        function addToCart(product, price, img) {
+            const existingItem = cart.find(item => item.name === product);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: product,
+                    price: parseFloat(price),
+                    img: img,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show cart briefly
+            shoppingCart.style.display = 'block';
+            setTimeout(() => {
+                if (!shoppingCart.matches(':hover')) {
+                    shoppingCart.style.display = 'none';
+                }
+            }, 3000);
+        }
+        
+        // Remove from cart function
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+        
+        // Increase quantity function
+        function increaseQuantity(index) {
+            cart[index].quantity += 1;
+            updateCartDisplay();
+        }
+        
+        // Decrease quantity function
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCartDisplay();
+        }
+        
+        // Filter products function
+        function filterProducts(filter) {
+            const products = document.querySelectorAll('.product-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update active filter button
+            filterBtns.forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Show/hide products based on filter
+            products.forEach(product => {
+                if (filter === 'all' || product.getAttribute('data-category').includes(filter)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+        
+        // Navigation functions
+        function showHomePage() {
+            homePage.style.display = 'block';
+            collectionsPage.style.display = 'none';
+            pageIndicator.textContent = 'Home Page';
+            pageIndicator.style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            homeLink.classList.add('active');
+        }
+        
+        function showCollectionsPage() {
+            homePage.style.display = 'none';
+            collectionsPage.style.display = 'block';
+            pageIndicator.textContent = 'Collections Page';
+            pageIndicator.style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            collectionsLink.classList.add('active');
+        }
+        
+        function showShopPage() {
+            homePage.style.display = 'block';
+            collectionsPage.style.display = 'none';
+            pageIndicator.textContent = 'Marketplace';
+            pageIndicator.style.display = 'block';
+            
+            // Scroll to shop section
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            shopLink.classList.add('active');
+        }
+        
+        function showServicesPage() {
+            homePage.style.display = 'block';
+            collectionsPage.style.display = 'none';
+            pageIndicator.textContent = 'Services';
+            pageIndicator.style.display = 'block';
+            
+            // Scroll to services section
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            servicesLink.classList.add('active');
+        }
+        
+        function showAboutPage() {
+            homePage.style.display = 'block';
+            collectionsPage.style.display = 'none';
+            pageIndicator.textContent = 'About Us';
+            pageIndicator.style.display = 'block';
+            
+            // Scroll to about section
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            aboutLink.classList.add('active');
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart from localStorage
+            loadCart();
+            
+            // Navigation
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomePage();
+                window.scrollTo(0, 0);
+            });
+            
+            collectionsLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCollectionsPage();
+                window.scrollTo(0, 0);
+            });
+            
+            shopLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showShopPage();
+            });
+            
+            servicesLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showServicesPage();
+            });
+            
+            aboutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAboutPage();
+            });
+            
+            // Footer navigation
+            footerNavs.forEach(nav => {
+                nav.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    if (page === 'home') {
+                        showHomePage();
+                        window.scrollTo(0, 0);
+                    } else if (page === 'collections') {
+                        showCollectionsPage();
+                        window.scrollTo(0, 0);
+                    } else if (page === 'shop') {
+                        showShopPage();
+                    } else if (page === 'services') {
+                        showServicesPage();
+                    } else if (page === 'about') {
+                        showAboutPage();
+                    }
+                });
+            });
+            
+            // Shopping Cart
+            cartIcon.addEventListener('click', function() {
+                shoppingCart.style.display = 'block';
+            });
+            
+            closeCart.addEventListener('click', function() {
+                shoppingCart.style.display = 'none';
+            });
+            
+            // Close cart when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!shoppingCart.contains(e.target) && !cartIcon.contains(e.target)) {
+                    shoppingCart.style.display = 'none';
+                }
+            });
+            
+            // Add to Cart buttons
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    const price = this.getAttribute('data-price');
+                    const img = this.getAttribute('data-img');
+                    addToCart(product, price, img);
+                });
+            });
+            
+            // Filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    filterProducts(filter);
+                });
+            });
+            
+            // Use promo button
+            usePromoBtn.addEventListener('click', function() {
+                alert('Promo code "PAWLIO25" applied! You will receive 25% off on your first service and 15% off on accessories at checkout.');
+            });
+            
+            // Checkout button
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Your cart is empty. Add some items before checkout.');
+                } else {
+                    alert(`Thank you for your order! Your total is ${cartTotal.toFixed(2)} OMR. You will be redirected to the payment page.`);
+                    cart = [];
+                    updateCartDisplay();
+                    shoppingCart.style.display = 'none';
+                }
+            });
+            
+            // Modal functionality (same as before)
+            loginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+            
+            signupBtn.addEventListener('click', () => {
+                signupModal.style.display = 'flex';
+            });
+            
+            bookServiceBtn.addEventListener('click', () => {
+                bookModal.style.display = 'flex';
+            });
+            
+            // Close modals
+            closeLogin.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+            });
+            
+            closeSignup.addEventListener('click', () => {
+                signupModal.style.display = 'none';
+            });
+            
+            closeBook.addEventListener('click', () => {
+                bookModal.style.display = 'none';
+            });
+            
+            // Switch between login and signup
+            switchToSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'flex';
+            });
+            
+            switchToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                signupModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            });
+            
+            // Book service buttons
+            bookServiceButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const service = button.getAttribute('data-service');
+                    document.getElementById('bookService').value = service.toLowerCase();
+                    bookModal.style.display = 'flex';
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+                if (e.target === signupModal) {
+                    signupModal.style.display = 'none';
+                }
+                if (e.target === bookModal) {
+                    bookModal.style.display = 'none';
+                }
+            });
+            
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Login successful! Welcome back to Pawlio Pets.');
+                loginModal.style.display = 'none';
+            });
+            
+            document.getElementById('signupForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Account created successfully! Welcome to Pawlio Pets.');
+                signupModal.style.display = 'none';
+            });
+            
+            document.getElementById('bookForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Service booked successfully! We will contact you to confirm the appointment.');
+                bookModal.style.display = 'none';
+            });
+            
+            // Set minimum date for booking to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookDate').setAttribute('min', today);
+            
+            // Smooth scrolling for navigation links within home page
+            document.querySelectorAll('nav a[href^="#"]:not([href="#"])').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#collections') {
+                        return; // Handled separately
+                    }
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#') && targetId !== '#collections') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
